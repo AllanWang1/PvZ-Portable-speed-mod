@@ -167,6 +167,8 @@ LawnApp::LawnApp()
 	mProfileMgr = std::make_unique<ProfileMgr>();
 	mRegisterResourcesLoaded = false;
 	mCheatKeys = false;
+	mGameSpeedStep = 1; // 1.0x
+	mGameSpeedTickAccumulator = 0;
 	mCrazyDaveReanimID = ReanimationID::REANIMATIONID_NULL;
 	mCrazyDaveState = CrazyDaveState::CRAZY_DAVE_OFF;
 	mCrazyDaveBlinkCounter = 0;
@@ -1582,6 +1584,14 @@ void LawnApp::UpdateFrames()
 	{
 		aUpdateCount = 20;
 	}
+	else
+	{
+		// Half-tick units preserve an accurate average at 0.5x and 1.5x.
+		static constexpr int aSpeedNumerators[] = { 1, 2, 3, 4, 6 };
+		int aTickBudget = mGameSpeedTickAccumulator + aSpeedNumerators[mGameSpeedStep];
+		aUpdateCount = aTickBudget / 2;
+		mGameSpeedTickAccumulator = aTickBudget % 2;
+	}
 
 	for (int i = 0; i < aUpdateCount; i++)
 	{
@@ -1615,6 +1625,28 @@ void LawnApp::ToggleFastMo()
 {
 	gSlowMo = false;
 	gFastMo = !gFastMo;
+}
+
+void LawnApp::AdjustGameSpeed(int theDirection)
+{
+	int aNewSpeedStep = std::clamp(mGameSpeedStep + theDirection, 0, 4);
+	if (aNewSpeedStep != mGameSpeedStep)
+	{
+		mGameSpeedStep = aNewSpeedStep;
+		mGameSpeedTickAccumulator = 0;
+	}
+}
+
+void LawnApp::ResetGameSpeed()
+{
+	mGameSpeedStep = 1;
+	mGameSpeedTickAccumulator = 0;
+}
+
+double LawnApp::GetGameSpeedMultiplier() const
+{
+	static constexpr double aMultipliers[] = { 0.5, 1.0, 1.5, 2.0, 3.0 };
+	return aMultipliers[mGameSpeedStep];
 }
 
 void LawnApp::LoadGroup(const char* theGroupName, int theGroupAveMsToLoad)

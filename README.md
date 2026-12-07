@@ -222,6 +222,16 @@ For local native builds, you can also enable CPU-specific instruction sets via c
 cmake -G Ninja -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS="-march=native" -DCMAKE_CXX_FLAGS="-march=native"
 ```
 
+### Gameplay Speed Controls
+
+During a level, use these keys to adjust the simulation tick rate when debug cheat keys are enabled (`PVZ_DEBUG=ON` at build time and the `-cheat` launch argument):
+
+- `]`: Increase speed up to 3.0x (1.0x → 1.5x → 2.0x → 3.0x).
+- `[`: Decrease speed down to 0.5x.
+- `Backslash` (`\\`): Reset to normal 1.0x speed.
+
+The current multiplier appears below the in-game Menu button. Fractional speeds distribute whole game ticks across frames, so each update remains a discrete game tick.
+
 ### CMake Configuration Options
 
 Pass `-D<OPTION>=ON/OFF` during the `cmake -B build` step to customize the build:

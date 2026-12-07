@@ -86,6 +86,8 @@ public:
 	std::string						mMod;
 	bool							mRegisterResourcesLoaded;
 	bool							mCheatKeys;
+	int							mGameSpeedStep;
+	int							mGameSpeedTickAccumulator;
 	GameMode						mGameMode;
 	GameScenes						mGameScene;
 	bool							mLoadingZombiesThreadCompleted;
@@ -230,6 +232,9 @@ public:
 	virtual void					ShowResourceError(bool doExit = false);
 	void							ToggleSlowMo();
 	void							ToggleFastMo();
+	void							AdjustGameSpeed(int theDirection);
+	void							ResetGameSpeed();
+	double							GetGameSpeedMultiplier() const;
 	void							PlayFoley(FoleyType theFoleyType);
 	void							PlayFoleyPitch(FoleyType theFoleyType, float thePitch);
 	void							PlaySample(intptr_t theSoundNum) override;

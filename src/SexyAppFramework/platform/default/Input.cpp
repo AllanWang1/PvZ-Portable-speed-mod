@@ -245,6 +245,10 @@ static KeyCode SDLKeyToKeyCode(SDL_Keycode theSDLKey)
 		case SDLK_F11:          return KEYCODE_F11;
 		case SDLK_F12:          return KEYCODE_F12;
 
+		case SDLK_LEFTBRACKET:  return KEYCODE_OEM_4;
+		case SDLK_BACKSLASH:    return KEYCODE_OEM_5;
+		case SDLK_RIGHTBRACKET: return KEYCODE_OEM_6;
+
 		default:                return KEYCODE_UNKNOWN;
 	}
 }

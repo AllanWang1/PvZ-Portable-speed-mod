@@ -7201,6 +7201,11 @@ void Board::DrawTopRightUI(Graphics* g)
 	}
 	mMenuButton->Draw(g);
 	g->SetColorizeImages(false);
+	if (mApp->mGameScene == GameScenes::SCENE_PLAYING)
+	{
+		PvzpDrawString(g, std::format("Speed {:.1f}x", mApp->GetGameSpeedMultiplier()), 790, 52,
+			Sexy::FONT_BRIANNETOD12, Color(70, 70, 70), DrawStringJustification::DS_ALIGN_RIGHT);
+	}
 
 	if (mStoreButton && mApp->mGameMode != GameMode::GAMEMODE_CHALLENGE_LAST_STAND)
 	{
@@ -7698,6 +7703,25 @@ void Board::DoTypingCheck(KeyCode theKey)
 void Board::KeyDown(KeyCode theKey)
 {
 	DoTypingCheck(theKey);
+
+	if (mApp->mGameScene == GameScenes::SCENE_PLAYING && mApp->mDebugKeysEnabled)
+	{
+		if (theKey == KeyCode::KEYCODE_OEM_4)
+		{
+			mApp->AdjustGameSpeed(-1);
+			return;
+		}
+		if (theKey == KeyCode::KEYCODE_OEM_6)
+		{
+			mApp->AdjustGameSpeed(1);
+			return;
+		}
+		if (theKey == KeyCode::KEYCODE_OEM_5)
+		{
+			mApp->ResetGameSpeed();
+			return;
+		}
+	}
 
 	if (mApp->mGameScene == GameScenes::SCENE_LEVEL_INTRO &&
 		mApp->mGameMode != GameMode::GAMEMODE_CHALLENGE_ZEN_GARDEN &&
