@@ -4995,6 +4995,14 @@ void Board::UpdateGameObjects()
 	{
 		if (aCoin->mDead)
 			continue;
+		if (mApp->mDebugKeysEnabled && mApp->mGameScene == GameScenes::SCENE_PLAYING &&
+			mApp->mGameMode != GameMode::GAMEMODE_CHALLENGE_ZEN_GARDEN &&
+			mApp->mGameMode != GameMode::GAMEMODE_TREE_OF_WISDOM &&
+			(aCoin->IsSun() || aCoin->IsMoney()) && !aCoin->mIsBeingCollected)
+		{
+			aCoin->PlayCollectSound();
+			aCoin->Collect();
+		}
 		aCoin->Update();
 	}
 
@@ -7704,19 +7712,21 @@ void Board::KeyDown(KeyCode theKey)
 {
 	DoTypingCheck(theKey);
 
-	if (mApp->mGameScene == GameScenes::SCENE_PLAYING && mApp->mDebugKeysEnabled)
+	if (mApp->mGameScene == GameScenes::SCENE_PLAYING && mApp->mDebugKeysEnabled &&
+		mApp->mGameMode != GameMode::GAMEMODE_CHALLENGE_ZEN_GARDEN &&
+		mApp->mGameMode != GameMode::GAMEMODE_TREE_OF_WISDOM)
 	{
-		if (theKey == KeyCode::KEYCODE_OEM_4)
+		if (theKey == static_cast<KeyCode>('A'))
 		{
 			mApp->AdjustGameSpeed(-1);
 			return;
 		}
-		if (theKey == KeyCode::KEYCODE_OEM_6)
+		if (theKey == static_cast<KeyCode>('S'))
 		{
 			mApp->AdjustGameSpeed(1);
 			return;
 		}
-		if (theKey == KeyCode::KEYCODE_OEM_5)
+		if (theKey == static_cast<KeyCode>('D'))
 		{
 			mApp->ResetGameSpeed();
 			return;
@@ -7767,6 +7777,15 @@ void Board::KeyChar(char theChar)
 {
 	if (!mApp->mDebugKeysEnabled)
 		return;
+	if (mApp->mGameScene == GameScenes::SCENE_PLAYING &&
+		mApp->mGameMode != GameMode::GAMEMODE_CHALLENGE_ZEN_GARDEN &&
+		mApp->mGameMode != GameMode::GAMEMODE_TREE_OF_WISDOM &&
+		(((theChar == 'a' || theChar == 'A') && mApp->mWidgetManager->mKeyDown[static_cast<KeyCode>('A')]) ||
+		 ((theChar == 's' || theChar == 'S') && mApp->mWidgetManager->mKeyDown[static_cast<KeyCode>('S')]) ||
+		 ((theChar == 'd' || theChar == 'D') && mApp->mWidgetManager->mKeyDown[static_cast<KeyCode>('D')])))
+	{
+		return;
+	}
 
 	PvzpLogLn("Board cheat key '{}'", theChar);
 

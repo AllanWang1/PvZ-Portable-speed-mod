@@ -120,9 +120,6 @@ namespace Sexy
 	KEYCODE_F22           = 0x85,
 	KEYCODE_F23           = 0x86,
 	KEYCODE_F24           = 0x87,
-	KEYCODE_OEM_4         = 0xDB, // [
-	KEYCODE_OEM_5         = 0xDC, // backslash
-	KEYCODE_OEM_6         = 0xDD, // ]
 	KEYCODE_NUMLOCK       = 0x90,
 	KEYCODE_SCROLL        = 0x91,
 	KEYCODE_ASCIIBEGIN2	  = 0xB3, //ASCII + 0x80

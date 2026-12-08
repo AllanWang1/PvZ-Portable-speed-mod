@@ -222,13 +222,13 @@ For local native builds, you can also enable CPU-specific instruction sets via c
 cmake -G Ninja -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS="-march=native" -DCMAKE_CXX_FLAGS="-march=native"
 ```
 
-### Gameplay Speed Controls
+### Debug Gameplay Mods
 
-During a level, use these keys to adjust the simulation tick rate when debug cheat keys are enabled (`PVZ_DEBUG=ON` at build time and the `-cheat` launch argument):
+When debug cheat keys are enabled (`PVZ_DEBUG=ON` at build time and the `-cheat` launch argument), sun drops, silver and gold coins, and diamonds are collected automatically during a level. The following keys adjust the simulation tick rate:
 
-- `]`: Increase speed up to 3.0x (1.0x → 1.5x → 2.0x → 3.0x).
-- `[`: Decrease speed down to 0.5x.
-- `Backslash` (`\\`): Reset to normal 1.0x speed.
+- `S`: Increase speed up to 3.0x (1.0x → 1.5x → 2.0x → 3.0x).
+- `A`: Decrease speed down to 0.5x.
+- `D`: Reset to normal 1.0x speed.
 
 The current multiplier appears below the in-game Menu button. Fractional speeds distribute whole game ticks across frames, so each update remains a discrete game tick.
 
